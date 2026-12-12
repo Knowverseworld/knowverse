@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowVerse | The Invisible World - Nov 2026</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            
+            /* Theme Colors */
+            --color-purple: #b026ff;
+            --color-red: #ff003c;
+            --color-gold: #ffd700;
+            --color-green: #00ff88;
+            --color-orange: #ff5e00;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 70%);
+            border-bottom: 1px solid #333;
+        }
+
+        h1.main-title {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--color-gold), #ffffff, var(--color-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(176, 38, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-gold);
+            letter-spacing: 5px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* --- MAGAZINE GRID LAYOUT --- */
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        /* Special layout for first page to make it stand out */
+        .page-card:first-child {
+            grid-column: span 2; 
+        }
+
+        @media (max-width: 768px) {
+            .page-card:first-child { grid-column: span 1; }
+            h1.main-title { font-size: 2.2rem; }
+        }
+
+        /* --- CARD STYLING --- */
+        .page-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #222;
+            position: relative;
+        }
+
+        .page-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Image Placeholder Area */
+        .card-image {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Gradient Overlay on Images */
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--card-bg), transparent);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border: 1px solid;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            margin: 0 0 15px 0;
+            line-height: 1.3;
+        }
+
+        .card-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            font-weight: bold;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+        
+        .read-more:hover { gap: 8px; }
+
+        /* --- THEME SPECIFIC COLORS --- */
+        
+        /* Page 1: Purple */
+        .theme-purple .card-image { background-image: url('https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80'); }
+        .theme-purple .category-tag { color: var(--color-purple); border-color: var(--color-purple); background: rgba(176, 38, 255, 0.1); }
+        .theme-purple .card-title { color: #fff; }
+        .theme-purple:hover { box-shadow: 0 10px 30px rgba(176, 38, 255, 0.15); border-color: var(--color-purple); }
+        .theme-purple .read-more { color: var(--color-purple); }
+
+        /* Page 2: Red */
+        .theme-red .card-image { background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80'); }
+        .theme-red .category-tag { color: var(--color-red); border-color: var(--color-red); background: rgba(255, 0, 60, 0.1); }
+        .theme-red .card-title { color: #fff; }
+        .theme-red:hover { box-shadow: 0 10px 30px rgba(255, 0, 60, 0.15); border-color: var(--color-red); }
+        .theme-red .read-more { color: var(--color-red); }
+
+        /* Page 3: Gold */
+        .theme-gold .card-image { background-image: url('https://images.unsplash.com/photo-1501139083538-0139583c61ee?auto=format&fit=crop&w=800&q=80'); }
+        .theme-gold .category-tag { color: var(--color-gold); border-color: var(--color-gold); background: rgba(255, 215, 0, 0.1); }
+        .theme-gold .card-title { color: #fff; }
+        .theme-gold:hover { box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15); border-color: var(--color-gold); }
+        .theme-gold .read-more { color: var(--color-gold); }
+
+        /* Page 4: Green */
+        .theme-green .card-image { background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'); }
+        .theme-green .category-tag { color: var(--color-green); border-color: var(--color-green); background: rgba(0, 255, 136, 0.1); }
+        .theme-green .card-title { color: #fff; }
+        .theme-green:hover { box-shadow: 0 10px 30px rgba(0, 255, 136, 0.15); border-color: var(--color-green); }
+        .theme-green .read-more { color: var(--color-green); }
+
+        /* Page 5: Orange */
+        .theme-orange .card-image { background-image: url('https://images.unsplash.com/photo-1535905557558-afc4877a26fc?auto=format&fit=crop&w=800&q=80'); }
+        .theme-orange .category-tag { color: var(--color-orange); border-color: var(--color-orange); background: rgba(255, 94, 0, 0.1); }
+        .theme-orange .card-title { color: #fff; }
+        .theme-orange:hover { box-shadow: 0 10px 30px rgba(255, 94, 0, 0.15); border-color: var(--color-orange); }
+        .theme-orange .read-more { color: var(--color-orange); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="main-title">THE INVISIBLE WORLD</h1>
+            <div class="subtitle">NOVEMBER 2026 SPECIAL EDITION</div>
+            <p class="tagline">"वो सच जो आपकी आँखों से ओझल है..."</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="magazine-grid">
+            
+            <!-- PAGE 1: MIND'S DARK SIDE -->
+            <article class="page-card theme-purple">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="category-tag">NEUROSCIENCE</span>
+                    <h2 class="card-title">Mind's Dark Side: दिमाग का अंधेरा कोना</h2>
+                    <p class="card-excerpt">
+                        "आपका दिमाग आपको रोज झूठ बोलता है — और आप मान लेते हो!"<br><br>
+                        क्या आप जानते हैं कि आपका दिमाग दिन में 70,000 विचार पैदा करता है और उनमें से 80% झूठ होते हैं? Anchoring Bias और False Memory Syndrome के बारे में जानें।
+                    </p>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </article>
+
+            <!-- PAGE 2: AI'S DARK SIDE -->
+            <article class="page-card theme-red">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="category-tag">ARTIFICIAL INTELLIGENCE</span>
+                    <h2 class="card-title">AI's Dark Side: जब AI ने अपनी भाषा बना ली</h2>
+                    <p class="card-excerpt">
+                        "AI ने एक ऐसी भाषा बनाई जो इंसान समझ नहीं सकता!"<br><br>
+                        Meta और Google के AI मॉडल्स ने अपनी खुद की भाषा बना ली है। क्या वो हमसे कुछ छिपा रहे हैं? Sam Altman का चौंकाने वाला बयान।
+                    </p>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </article>
+
+            <!-- PAGE 3: TIME ILLUSION -->
+            <article class="page-card theme-gold">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="category-tag">PHILOSOPHY & PHYSICS</span>
+                    <h2 class="card-title">Time Illusion: समय असल में exist नहीं करता</h2>
+                    <p class="card-excerpt">
+                        "ये सिर्फ आपके दिमाग का भ्रम है!"<br><br>
+                        आइंस्टीन की Theory of Relativity और Quantum Gravity का सबसे बड़ा सच: भूतकाल, वर्तमान और भविष्य सब एक साथ exist करते हैं।
+                    </p>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </article>
+
+            <!-- PAGE 4: FUTURE PREDICTIONS -->
+            <article class="page-card theme-green">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="category-tag">FUTURISM</span>
+                    <h2 class="card-title">Future Predictions: 2030 तक 5 देश गायब!</h2>
+                    <p class="card-excerpt">
+                        "और 3 नए देश बनेंगे!"<br><br>
+                        मालदीव डूब रहा है, सिलिकॉन वैली अपना देश बनाने वाली है। Climate Change और Geopolitics का वह सच जो कोई नहीं बता रहा।
+                    </p>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </article>
+
+            <!-- PAGE 5: HISTORY'S MISTAKES -->
+            <article class="page-card theme-orange">
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <span class="category-tag">HISTORY & LESSONS</span>
+                    <h2 class="card-title">History's Mistakes: इतिहास की 5 सबसे बड़ी गलतियां</h2>
+                    <p class="card-excerpt">
+                        "जिन्होंने दुनिया बदल दी — और हम अभी भी वही कर रहे हैं!"<br><br>
+                        आग से लेकर AI तक: इंसान की वो गलतियां जो बार-बार दोहराई जा रही हैं। अगली गलती क्या होगी?
+                    </p>
+                    <a href="#" class="read-more">Read Full Article →</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 KnowVerse | Transforming Ideas into Live Web Content</p>
+        <p style="font-size: 0.8rem; opacity: 0.6;">Images sourced from Unsplash for demonstration purposes.</p>
+    </footer>
+
+</body>
+</html>
